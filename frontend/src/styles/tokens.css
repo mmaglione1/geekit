@@ -1,0 +1,45 @@
+:root {
+  /* Paleta de colores (tema oscuro editorial) */
+  --color-bg: #141413;
+  --color-surface: rgba(38, 38, 36, 0.75);
+  --color-surface-solid: #262624;
+  --color-input-bg: rgba(20, 20, 19, 0.65);
+  --color-text-primary: #F4F1EA;
+  --color-text-muted: #A8A49B;
+  --color-accent: #E84A27;
+
+  /* Derivados estructurales */
+  --color-border: rgba(244, 241, 234, 0.14);
+  --color-border-strong: rgba(244, 241, 234, 0.32);
+  --color-accent-hover: #cf3d1d;
+  --color-on-accent: #F4F1EA;
+
+  /* Tipografías */
+  --font-display: 'Cabin Sketch', cursive, sans-serif;
+  --font-sans: 'Instrument Sans', system-ui, -apple-system, sans-serif;
+
+  /* Escala tipográfica */
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.25rem;
+  --text-xl: 1.5rem;
+  --text-2xl: 2rem;
+  --text-3xl: 2.75rem;
+
+  /* Espaciado */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-8: 3rem;
+  --space-10: 4rem;
+
+  /* Radios y transiciones */
+  --radius-sm: 2px;
+  --radius-md: 4px;
+  --radius-lg: 8px;
+  --transition-fast: 150ms ease;
+}
