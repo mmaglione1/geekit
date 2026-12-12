@@ -13,6 +13,9 @@ import (
 	"github.com/mmaglione1/geekit/backend/internal/config"
 	"github.com/mmaglione1/geekit/backend/internal/database"
 	"github.com/mmaglione1/geekit/backend/internal/httpapi"
+	"github.com/mmaglione1/geekit/backend/internal/repository"
+	"github.com/mmaglione1/geekit/backend/internal/router"
+	"github.com/mmaglione1/geekit/backend/internal/service"
 )
 
 func main() {
@@ -47,9 +50,33 @@ func run(logger *slog.Logger) error {
 	}
 	logger.Info("database connected and migrations applied")
 
+	userRepo := repository.NewUserRepository(pool)
+	jwtService := service.NewJWTService(cfg.JWTSecret, cfg.JWTAccessTTL)
+	authService := service.NewAuthService(userRepo, jwtService)
+	userService := service.NewUserService(userRepo, jwtService)
+
+	handler := router.New(router.Dependencies{
+		Logger:        logger,
+		Pinger:        pool,
+		AllowedOrigin: cfg.FrontendOrigin,
+		Auth:          authService,
+		Users:         userService,
+		ParseToken: func(tokenString string) (httpapi.AuthInfo, error) {
+			claims, err := jwtService.ParseAccessToken(tokenString)
+			if err != nil {
+				return httpapi.AuthInfo{}, err
+			}
+			return httpapi.AuthInfo{
+				UserID:    claims.UserID,
+				Role:      claims.Role,
+				IsNewUser: claims.IsNewUser,
+			}, nil
+		},
+	})
+
 	srv := &http.Server{
 		Addr:              ":" + cfg.Port,
-		Handler:           httpapi.NewRouter(logger, pool, cfg.FrontendOrigin),
+		Handler:           handler,
 		ReadHeaderTimeout: 5 * time.Second,
 	}
 
